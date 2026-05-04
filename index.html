@@ -1,0 +1,1576 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="format-detection" content="telephone=no, email=no, address=no" />
+<meta name="theme-color" content="#0c4e54" />
+<title>青甘大环线 · Model 3 十日纯电自驾路书</title>
+<meta name="description" content="4人 Model 3 纯电西宁进出 10 天 9 晚青甘大环线团队路书：每日行程、补能策略、风险与备选方案。" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;700&family=Noto+Serif+SC:wght@600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet" />
+<style>
+:root{
+  --bg:#F4F1EA;            /* warm desert paper */
+  --bg-2:#EAE5DA;
+  --surface:#FBFAF6;
+  --ink:#1F1B14;
+  --ink-2:#3F3A30;
+  --muted:#7A7468;
+  --line:#D9D3C5;
+  --line-2:#C4BCA9;
+  --teal:#0E5860;          /* salt-lake teal */
+  --teal-dk:#093E45;
+  --teal-soft:#D5E5E5;
+  --rust:#A24A1F;          /* danxia rust */
+  --rust-soft:#F1DACB;
+  --gold:#B47A1A;
+  --gold-soft:#F3E4C2;
+  --sky:#2F6E8F;
+  --warn:#9C5A0E;
+  --danger:#A12C3A;
+  --ok:#2F6B33;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;padding:0}
+html{-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{
+  font-family:"Noto Sans SC","PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif;
+  background:var(--bg);
+  color:var(--ink);
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:var(--teal);text-decoration:none;border-bottom:1px solid rgba(14,88,96,.25)}
+a:active{color:var(--teal-dk)}
+img{max-width:100%;display:block}
+h1,h2,h3,h4{font-weight:700;letter-spacing:-.005em;margin:0}
+h1{font-family:"Noto Serif SC","Noto Sans SC",serif;letter-spacing:0}
+.serif{font-family:"Noto Serif SC","Noto Sans SC",serif}
+.mono{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;font-variant-numeric:tabular-nums}
+.tabular{font-variant-numeric:tabular-nums}
+
+/* Layout */
+.wrap{max-width:760px;margin:0 auto;padding:0 16px}
+@media (min-width:640px){.wrap{padding:0 24px}}
+section{padding:36px 0;scroll-margin-top:64px}
+section + section{border-top:1px solid var(--line)}
+
+/* Top bar / sticky nav */
+.topbar{
+  position:sticky;top:0;z-index:50;
+  background:rgba(244,241,234,.85);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.topbar-inner{display:flex;align-items:center;gap:10px;padding:10px 14px;max-width:760px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:8px;font-weight:700;font-size:14px;color:var(--ink)}
+.brand-mark{width:22px;height:22px;color:var(--teal)}
+.brand small{font-weight:500;color:var(--muted);font-size:11px;display:block;line-height:1}
+.menu-btn{margin-left:auto;border:1px solid var(--line-2);background:var(--surface);color:var(--ink);padding:6px 10px;border-radius:999px;font-size:12px;font-weight:500;cursor:pointer}
+.menu-btn:active{background:var(--bg-2)}
+
+/* Quick chip nav (horizontal scroll) */
+.quicknav{
+  position:sticky;top:48px;z-index:40;
+  background:rgba(244,241,234,.92);
+  backdrop-filter:saturate(140%) blur(10px);
+  -webkit-backdrop-filter:saturate(140%) blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.quicknav-row{
+  max-width:760px;margin:0 auto;
+  display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;
+  padding:8px 14px;
+}
+.quicknav-row::-webkit-scrollbar{display:none}
+.chip{
+  flex:0 0 auto;
+  font-size:12.5px;font-weight:500;
+  padding:6px 12px;border-radius:999px;
+  border:1px solid var(--line-2);background:var(--surface);color:var(--ink-2);
+  white-space:nowrap;text-decoration:none;
+}
+.chip[data-active="true"]{background:var(--teal);border-color:var(--teal);color:#fff}
+
+/* Drawer menu */
+.drawer{
+  position:fixed;inset:0;z-index:60;display:none;
+}
+.drawer[data-open="true"]{display:block}
+.drawer-mask{position:absolute;inset:0;background:rgba(20,18,14,.45)}
+.drawer-panel{
+  position:absolute;right:0;top:0;bottom:0;width:78%;max-width:320px;
+  background:var(--surface);box-shadow:-8px 0 28px rgba(0,0,0,.18);
+  padding:18px 18px 28px;overflow-y:auto;
+}
+.drawer h4{font-size:11px;letter-spacing:.12em;color:var(--muted);text-transform:uppercase;margin:14px 0 6px;font-weight:600}
+.drawer a{display:block;padding:10px 6px;font-size:14.5px;border-bottom:1px solid var(--line);color:var(--ink);border-bottom-color:var(--line)}
+.drawer a:last-child{border-bottom:none}
+
+/* HERO */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(180deg,#0d3a40 0%,#0a2d33 100%);
+  color:#F4F1EA;
+  border-bottom:1px solid var(--line);
+}
+.hero-bg{
+  position:absolute;inset:0;background-image:url(./assets/hero-bg.jpg);
+  background-size:cover;background-position:center;
+  opacity:.35;filter:saturate(.6);
+}
+.hero-vignette{
+  position:absolute;inset:0;
+  background:radial-gradient(80% 70% at 50% 30%,transparent,rgba(8,30,33,.85))
+}
+.hero-inner{position:relative;padding:42px 18px 32px;max-width:760px;margin:0 auto}
+.eyebrow{
+  font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;
+  color:#E5D9B5;font-weight:600;
+}
+.hero h1{
+  font-size:34px;line-height:1.18;margin-top:8px;color:#F8F4E8;
+}
+.hero h1 em{font-style:normal;color:#FFCB6E;font-family:inherit}
+.hero p.lead{
+  margin-top:14px;font-size:14.5px;line-height:1.7;color:#D9D2BE;max-width:60ch
+}
+.hero-stats{
+  margin-top:22px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;
+  background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);
+  border-radius:12px;padding:14px 10px;
+}
+.hero-stats .s{ text-align:center }
+.hero-stats .v{font-family:"JetBrains Mono",monospace;font-weight:500;font-size:18px;color:#FFE5A8}
+.hero-stats .l{font-size:11px;color:#B6B09E;margin-top:2px}
+.hero-meta{
+  margin-top:18px;display:flex;flex-wrap:wrap;gap:6px;font-size:12px;color:#C9C2AC
+}
+.hero-meta span{
+  border:1px solid rgba(255,255,255,.14);
+  padding:4px 10px;border-radius:999px;background:rgba(255,255,255,.04)
+}
+
+/* Section heads */
+.kicker{font-size:11px;letter-spacing:.18em;color:var(--teal);text-transform:uppercase;font-weight:700}
+section h2{
+  font-size:22px;margin-top:6px;margin-bottom:8px;
+  font-family:"Noto Serif SC",serif;letter-spacing:0;
+}
+.section-lead{color:var(--ink-2);font-size:14.5px;max-width:62ch}
+
+/* Cards */
+.card{
+  background:var(--surface);border:1px solid var(--line);border-radius:14px;
+  padding:16px;
+}
+.card + .card{margin-top:14px}
+.card-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-bottom:8px}
+.card-h h3{font-size:16px}
+.tag{font-size:11px;font-weight:600;letter-spacing:.04em;padding:3px 8px;border-radius:999px;display:inline-block}
+.tag-teal{background:var(--teal-soft);color:var(--teal-dk)}
+.tag-rust{background:var(--rust-soft);color:var(--rust)}
+.tag-gold{background:var(--gold-soft);color:#7A4F0E}
+.tag-warn{background:#F4DEC2;color:var(--warn)}
+.tag-danger{background:#F1CFD3;color:var(--danger)}
+.tag-ok{background:#D6EAD7;color:var(--ok)}
+.tag-line{background:transparent;border:1px solid var(--line-2);color:var(--ink-2)}
+
+/* KPI row inside cards */
+.kpi-row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+.kpi{background:var(--bg-2);border-radius:10px;padding:8px 10px;text-align:left}
+.kpi .v{font-family:"JetBrains Mono",monospace;font-size:14.5px;font-weight:500;color:var(--ink)}
+.kpi .l{font-size:10.5px;color:var(--muted);margin-top:1px;letter-spacing:.04em}
+
+/* Day cards */
+.day{
+  background:var(--surface);border:1px solid var(--line);border-radius:16px;
+  overflow:hidden;
+}
+.day + .day{margin-top:12px}
+.day summary{
+  list-style:none;cursor:pointer;
+  padding:14px 16px;display:flex;align-items:center;gap:12px;
+}
+.day summary::-webkit-details-marker{display:none}
+.day .d-num{
+  flex:0 0 auto;width:42px;height:42px;border-radius:12px;
+  background:var(--teal);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-family:"Noto Serif SC",serif;font-weight:700;font-size:18px;line-height:1;
+  box-shadow:inset 0 -2px 0 rgba(0,0,0,.1);
+}
+.day[data-risk="high"] .d-num{background:var(--rust)}
+.day[data-risk="mid"] .d-num{background:var(--gold)}
+.day .d-title{flex:1;min-width:0}
+.day .d-title h3{font-size:15.5px;line-height:1.35}
+.day .d-title .d-sub{font-size:12.5px;color:var(--muted);margin-top:2px}
+.day .d-arrow{
+  flex:0 0 auto;width:22px;height:22px;color:var(--muted);
+  transition:transform .25s ease;
+}
+.day[open] .d-arrow{transform:rotate(180deg)}
+.day-body{padding:0 16px 16px;border-top:1px solid var(--line)}
+.day-body .row{padding:12px 0;border-bottom:1px dashed var(--line)}
+.day-body .row:last-child{border-bottom:none}
+.row-h{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.05em}
+.row-h .ico{width:14px;height:14px;color:var(--teal)}
+.row-c{margin-top:6px;font-size:14px;color:var(--ink-2);line-height:1.7}
+.bullet{display:flex;gap:8px;margin-top:4px}
+.bullet::before{content:"";flex:0 0 auto;width:5px;height:5px;border-radius:50%;background:var(--teal);margin-top:.65em}
+.note{
+  margin-top:10px;background:#FBF6E8;border:1px solid #ECE0BC;border-left:3px solid var(--gold);
+  border-radius:8px;padding:10px 12px;font-size:13px;color:#5C4810
+}
+.note.warn{background:#FBECDF;border-color:#EBC9A8;border-left-color:var(--rust);color:#6E3416}
+.note.danger{background:#FCE2E5;border-color:#EDB6BD;border-left-color:var(--danger);color:#6B1721}
+.note strong{font-weight:700}
+
+/* Tables */
+.table-wrap{margin:14px -16px 0;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.tbl{
+  width:100%;border-collapse:separate;border-spacing:0;
+  font-size:13px;min-width:520px;
+}
+.tbl th,.tbl td{padding:10px 12px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.tbl th{
+  background:var(--bg-2);color:var(--ink-2);font-weight:600;font-size:12px;
+  letter-spacing:.04em;position:sticky;top:0
+}
+.tbl tr:last-child td{border-bottom:none}
+.tbl td.num{font-family:"JetBrains Mono",monospace;white-space:nowrap}
+
+/* Charging dashboard */
+.dash-grid{display:grid;grid-template-columns:1fr;gap:10px;margin-top:14px}
+@media(min-width:520px){.dash-grid{grid-template-columns:1fr 1fr}}
+.station{
+  background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px
+}
+.station h4{font-size:14px;display:flex;align-items:center;gap:8px}
+.station .meta{font-size:12px;color:var(--muted);margin-top:4px}
+.station .info{font-size:13px;color:var(--ink-2);margin-top:8px;line-height:1.6}
+.dot{width:8px;height:8px;border-radius:50%;display:inline-block}
+.dot.ok{background:var(--ok)}
+.dot.mid{background:var(--gold)}
+.dot.high{background:var(--rust)}
+
+/* Risk meter */
+.risk-row{display:flex;align-items:center;gap:10px;margin-top:8px}
+.risk-bar{flex:1;height:8px;background:var(--bg-2);border-radius:999px;overflow:hidden;position:relative}
+.risk-fill{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,var(--ok),var(--gold) 55%,var(--rust));border-radius:999px}
+.risk-label{font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--ink-2)}
+
+/* Checklist */
+.check-list{list-style:none;padding:0;margin:8px 0 0;display:grid;grid-template-columns:1fr;gap:6px}
+.check-list li{
+  display:flex;gap:10px;align-items:flex-start;padding:9px 12px;
+  background:var(--surface);border:1px solid var(--line);border-radius:10px;font-size:13.5px;line-height:1.55
+}
+.check-list li::before{
+  content:"";flex:0 0 auto;width:16px;height:16px;border:1.5px solid var(--line-2);
+  border-radius:4px;margin-top:3px;background:var(--surface);
+}
+
+/* Sources */
+.sources{font-size:13px;color:var(--ink-2)}
+.sources li{margin:6px 0}
+.sources a{color:var(--teal);word-break:break-all}
+
+/* Image strip */
+.figure{
+  border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface)
+}
+.figure img{display:block;width:100%;height:auto}
+.figure figcaption{font-size:12px;color:var(--muted);padding:8px 12px;border-top:1px solid var(--line);background:var(--bg-2)}
+
+/* Hard-pill list (drive/play/charge legend) */
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.legend .lp{font-size:11.5px;padding:3px 8px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-2);background:var(--surface)}
+
+/* Sticky bottom CTA */
+.bottom-cta{
+  position:sticky;bottom:0;z-index:30;
+  background:rgba(244,241,234,.92);backdrop-filter:saturate(140%) blur(10px);
+  border-top:1px solid var(--line);padding:10px 14px;
+  display:flex;gap:8px;justify-content:center;
+}
+.bottom-cta button{
+  flex:1;max-width:200px;font-size:13px;font-weight:600;
+  background:var(--teal);color:#fff;border:none;border-radius:10px;padding:10px 12px;
+  cursor:pointer
+}
+.bottom-cta button.ghost{background:var(--surface);color:var(--ink);border:1px solid var(--line-2)}
+
+/* Footer */
+footer{padding:24px 16px 60px;text-align:center;color:var(--muted);font-size:12px}
+footer .mark{width:18px;height:18px;display:inline-block;vertical-align:-3px;color:var(--teal);margin-right:4px}
+
+/* Misc */
+hr.sep{border:none;border-top:1px dashed var(--line);margin:18px 0}
+.muted{color:var(--muted)}
+.small{font-size:12.5px}
+.center{text-align:center}
+.no-decoration{border-bottom:none}
+
+/* Print-friendly */
+@media print{
+  .topbar,.quicknav,.bottom-cta,.menu-btn,.drawer{display:none!important}
+  .day[open]{break-inside:avoid}
+  body{background:#fff}
+}
+</style>
+</head>
+<body>
+
+<!-- TOP BAR -->
+<header class="topbar">
+  <div class="topbar-inner">
+    <svg class="brand-mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M3 17 L9 11 L13 15 L21 7"/>
+      <circle cx="21" cy="7" r="1.6" fill="currentColor"/>
+    </svg>
+    <div class="brand">
+      青甘大环线 · 路书
+      <small>Model 3 · 10D9N · 4 人</small>
+    </div>
+    <button class="menu-btn" id="menuBtn" aria-label="目录">目录</button>
+  </div>
+</header>
+
+<!-- QUICK NAV -->
+<nav class="quicknav" aria-label="快速跳转">
+  <div class="quicknav-row" id="quicknav">
+    <a class="chip" href="#hero">概览</a>
+    <a class="chip" href="#route">推荐路线</a>
+    <a class="chip" href="#days">每日卡片</a>
+    <a class="chip" href="#charge">充电风险</a>
+    <a class="chip" href="#weather">天气附录</a>
+    <a class="chip" href="#packing">采购清单</a>
+    <a class="chip" href="#checklist">48 小时</a>
+    <a class="chip" href="#backup">应急备选</a>
+    <a class="chip" href="#sources">参考来源</a>
+  </div>
+</nav>
+
+<!-- DRAWER -->
+<div class="drawer" id="drawer" role="dialog" aria-modal="true" aria-label="目录">
+  <div class="drawer-mask" data-close></div>
+  <aside class="drawer-panel">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px">
+      <strong style="font-size:15px">目录</strong>
+      <button class="menu-btn" data-close aria-label="关闭">关闭</button>
+    </div>
+    <h4>速览</h4>
+    <a href="#hero" data-close>结论先行</a>
+    <a href="#route" data-close>10 天 9 晚总览</a>
+    <a href="#stops" data-close>景点游玩时长</a>
+    <h4>每日</h4>
+    <a href="#day-1" data-close>D1 西宁 → 茶卡镇</a>
+    <a href="#day-2" data-close>D2 茶卡 → 德令哈</a>
+    <a href="#day-3" data-close>D3 德令哈 → 大柴旦</a>
+    <a href="#day-4" data-close>D4 翡翠湖 → 格尔木</a>
+    <a href="#day-5" data-close>D5 可可西里 · 格尔木</a>
+    <a href="#day-6" data-close>D6 格尔木 → 大柴旦</a>
+    <a href="#day-7" data-close>D7 黑独山 → 敦煌（最难）</a>
+    <a href="#day-8" data-close>D8 敦煌休整</a>
+    <a href="#day-9" data-close>D9 河西走廊 → 张掖</a>
+    <a href="#day-10" data-close>D10 张掖 → 西宁</a>
+    <h4>保障</h4>
+    <a href="#charge" data-close>充电与高德复核</a>
+    <a href="#weather" data-close>天气附录</a>
+    <a href="#packing" data-close>西宁采购</a>
+    <a href="#checklist" data-close>48 小时复核</a>
+    <a href="#backup" data-close>应急 / 备选</a>
+    <a href="#sources" data-close>参考来源</a>
+  </aside>
+</div>
+
+<!-- HERO -->
+<section id="hero" class="hero" style="border-top:none">
+  <div class="hero-bg" aria-hidden="true"></div>
+  <div class="hero-vignette" aria-hidden="true"></div>
+  <div class="hero-inner">
+    <div class="eyebrow">2026 春季 · 西宁进出 · 团队路书</div>
+    <h1>青甘大环线<br><em>10 天 9 晚</em>纯电自驾</h1>
+    <p class="lead">这版路书结合小红书冬季 Model 3 实测与 9 日轻奢越野攻略，按 4 人、2 名司机、纯电、5 月出发的实际条件重排。<strong style="color:#FFE5A8">不照搬硬派越野</strong>，而是把"纯电可控、强度适中、晴天留给茶卡和大柴旦"作为第一原则。</p>
+    <div class="hero-stats" role="group" aria-label="本次青甘环线预估数据">
+      <div class="s"><div class="v">3716<span style="font-size:11px;color:#B6B09E"> km</span></div><div class="l">本次青甘环线预估里程</div></div>
+      <div class="s"><div class="v">150–170<span style="font-size:11px;color:#B6B09E"> Wh/km</span></div><div class="l">4 人满载预估能耗</div></div>
+    </div>
+    <div class="hero-meta">
+      <span>4 人满载</span>
+      <span>2 名司机</span>
+      <span>表显续航 × 0.7</span>
+      <span>西宁红星美凯龙起停</span>
+    </div>
+  </div>
+</section>
+
+<!-- ROUTE OVERVIEW -->
+<section id="route">
+  <div class="wrap">
+    <div class="kicker">推荐路线</div>
+    <h2>10 天 9 晚总览</h2>
+    <p class="section-lead">西宁 → 青海湖 → 茶卡盐湖 → 德令哈 → 天骏石林 / 五彩山 → 大柴旦翡翠湖 → 察尔汗盐湖 → 格尔木 → 可可西里索南达杰 → 大柴旦 → 黑独山 → 冷湖 → 敦煌 → 嘉峪关 → 张掖七彩丹霞 → 祁连 / 门源 → 西宁。</p>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-h">
+        <h3>主动弱化的硬派点位</h3>
+        <span class="tag tag-warn">越野 / 风险</span>
+      </div>
+      <div class="row-c">
+        俄博梁雅丹、火星营地、火星 1 号公路深穿、水上雅丹深度游被列为<strong>备选或取消</strong>——这些点对越野车、电量、风沙和时间要求更高，纯电 Model 3 不建议硬上。
+      </div>
+      <div class="legend">
+        <span class="lp">俄博梁雅丹 ⨯</span>
+        <span class="lp">火星营地 ⨯</span>
+        <span class="lp">火星 1 号公路深穿 ⨯</span>
+        <span class="lp">水上雅丹 远观 / 取消</span>
+      </div>
+    </div>
+
+    <figure class="figure" style="margin-top:14px">
+      <img src="./assets/route-poster.jpg" alt="9 日硬派越野路线参考海报（来源：小红书）" loading="lazy" width="900" height="1200" />
+      <figcaption>9 日硬派越野参考路线（来源：小红书攻略）。本路书在此基础上调整为纯电可控版本。</figcaption>
+    </figure>
+
+    <hr class="sep" />
+
+    <div class="kicker" id="stops">景点速查</div>
+    <h2 style="font-size:18px;margin-top:4px">建议停留与最佳时段</h2>
+    <div class="table-wrap">
+      <table class="tbl" aria-label="景点游玩时长速查表">
+        <thead>
+          <tr><th>景点</th><th>建议停留</th><th>最佳时间</th><th>备注</th></tr>
+        </thead>
+        <tbody>
+          <tr><td>茶卡盐湖</td><td class="num">3–4 h</td><td>上午 / 傍晚</td><td>门票 48 h 多次入园，D1 傍晚 + D2 上午双窗口</td></tr>
+          <tr><td>青海湖二郎剑 / 断崖</td><td class="num">1.5–2 h</td><td>上午至下午</td><td>断崖野点注意停车安全</td></tr>
+          <tr><td>天骏石林</td><td class="num">1.5–2 h</td><td>下午斜光</td><td>路况和开放性出发前高德复核</td></tr>
+          <tr><td>五彩山 / 大峡谷</td><td class="num">1–1.5 h</td><td>上午 / 下午</td><td>顺路小众点，不建议久留</td></tr>
+          <tr><td>大柴旦翡翠湖</td><td class="num">2.5–3.5 h</td><td>晴天上午 / 下午</td><td>颜色高度依赖阳光，阴天二刷</td></tr>
+          <tr><td>察尔汗盐湖</td><td class="num">3–4 h</td><td>10:00–17:00</td><td>阳光足时颜色更饱和</td></tr>
+          <tr><td>可可西里索南达杰</td><td class="num">45–60 min</td><td>白天风小</td><td>海拔 ≈ 4479 m，避免剧烈活动</td></tr>
+          <tr><td>水上雅丹</td><td class="num">2.5–3.5 h</td><td>下午</td><td>电量 / 风沙不理想 → 远观或取消</td></tr>
+          <tr><td>黑独山</td><td class="num">1.5–2 h</td><td>上午至下午</td><td>不越界深穿，不夜间进入</td></tr>
+          <tr><td>莫高窟</td><td class="num">3–4 h</td><td>按预约时段</td><td>16:10 停止检票，实名分时预约</td></tr>
+          <tr><td>鸣沙山月牙泉</td><td class="num">3–4 h</td><td>16:30 后</td><td>避开正午，傍晚拍照舒适</td></tr>
+          <tr><td>嘉峪关关城</td><td class="num">2 h</td><td>上午 / 下午</td><td>D9 太赶可删阳关保关城</td></tr>
+          <tr><td>张掖七彩丹霞</td><td class="num">2–3 h</td><td>日落前 2–3 h</td><td>预留摆渡时间</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- DAY CARDS -->
+<section id="days">
+  <div class="wrap">
+    <div class="kicker">每日行程卡</div>
+    <h2>逐日路线、景点、补能、取舍</h2>
+    <p class="section-lead">点击展开看详情。<span class="muted">Drive 行驶 · Play 景点 · Charge 补能 · Risk 风险</span></p>
+
+    <!-- D1 -->
+    <details class="day" id="day-1" open>
+      <summary>
+        <div class="d-num">1</div>
+        <div class="d-title">
+          <h3>西宁 → 青海湖 → 茶卡镇</h3>
+          <div class="d-sub">住茶卡镇 · 出发与采购日</div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row">
+          <div class="row-h"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 13l2-5h14l2 5"/><circle cx="7" cy="17" r="2"/><circle cx="17" cy="17" r="2"/></svg>路线</div>
+          <div class="row-c">西宁补给取车 → 日月山 / 倒淌河 → 青海湖二郎剑或断崖 → 茶卡镇。天气好时傍晚直接进茶卡盐湖踩点。</div>
+        </div>
+        <div class="row">
+          <div class="row-h"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg>景点时长</div>
+          <div class="row-c">
+            <div class="bullet">西宁采购 ≈ 2 h</div>
+            <div class="bullet">日月山 / 倒淌河 30–45 min</div>
+            <div class="bullet">青海湖 1.5–2 h</div>
+            <div class="bullet">茶卡日落 1.5–2 h</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="row-h"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h7l-1 8 11-14h-7z"/></svg>补能</div>
+          <div class="row-c">西宁满电出发。茶卡镇当晚<strong>用高德查快充或酒店慢充，尽量补到 80% 以上</strong>，不要赖到第二天清晨。</div>
+        </div>
+        <div class="note"><strong>取舍：</strong>若天气反复，傍晚只做茶卡踩点，主拍留 D2 上午。</div>
+      </div>
+    </details>
+
+    <!-- D2 -->
+    <details class="day" id="day-2">
+      <summary>
+        <div class="d-num">2</div>
+        <div class="d-title">
+          <h3>茶卡盐湖二刷 → 天骏石林 → 德令哈</h3>
+          <div class="d-sub">住德令哈 · 第一次大补能</div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">茶卡盐湖二刷 → 天骏石林或金银滩大草原（二选一）→ 德令哈。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">茶卡盐湖 3–4 h</div>
+            <div class="bullet">天骏石林 1.5–2 h</div>
+            <div class="bullet">金银滩 45–60 min（二选一）</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c">德令哈金世界大酒店<strong>特斯拉超充</strong>（4 桩，最高 119 kW，向非 Tesla 开放），蓝天白云 / 海西饭店蔚来超充作为备选。<strong>建议补到 90% 以上</strong>。</div>
+        </div>
+        <div class="note">优先保茶卡晴天窗口，天骏石林看路况和时间灵活取舍。</div>
+      </div>
+    </details>
+
+    <!-- D3 -->
+    <details class="day" id="day-3" data-risk="mid">
+      <summary>
+        <div class="d-num">3</div>
+        <div class="d-title">
+          <h3>德令哈 → 五彩山 → 大柴旦翡翠湖</h3>
+          <div class="d-sub">住大柴旦 · <span style="color:var(--gold)">中度风险：依赖第三方快充</span></div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">德令哈 → 五彩山 / 大峡谷 → 大柴旦镇 → 大柴旦翡翠湖。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">五彩山 1–1.5 h</div>
+            <div class="bullet">翡翠湖 2.5–3.5 h（晴天优先下午）</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c">德令哈满电出发。大柴旦没查到蔚来官方站，<strong>必须用高德实时复核第三方公共快充</strong>（特来电 / 星星充电 / 国家电网等）。到镇先充再吃饭。</div>
+        </div>
+        <div class="note warn"><strong>取舍：</strong>翡翠湖阴天，把主拍留到 D4 上午二刷；电量不安全则取消远端景点先回镇补能。</div>
+      </div>
+    </details>
+
+    <!-- D4 -->
+    <details class="day" id="day-4">
+      <summary>
+        <div class="d-num">4</div>
+        <div class="d-title">
+          <h3>翡翠湖二刷 → 察尔汗盐湖 → 格尔木</h3>
+          <div class="d-sub">住格尔木 · 蔚来超充重镇</div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">大柴旦翡翠湖二刷 → 察尔汗盐湖 → 格尔木。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">翡翠湖补拍 1.5–2 h</div>
+            <div class="bullet">察尔汗盐湖 3–4 h（10:00–17:00 颜色最稳）</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c">格尔木查蔚来昆海酒店 / 希尔顿逸林充电站和公共快充，<strong>晚间补到 90% 以上</strong>，为 D5 可可西里往返做准备。</div>
+        </div>
+      </div>
+    </details>
+
+    <!-- D5 -->
+    <details class="day" id="day-5" data-risk="mid">
+      <summary>
+        <div class="d-num">5</div>
+        <div class="d-title">
+          <h3>格尔木 → 玉虚峰 → 可可西里 → 格尔木</h3>
+          <div class="d-sub">住格尔木 · 海拔 4479 m</div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">格尔木 → 玉虚峰 / 昆仑山口 → 可可西里索南达杰保护站 → 返格尔木。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">玉虚峰 / 昆仑山口 各 20–30 min</div>
+            <div class="bullet">索南达杰保护站 45–60 min</div>
+            <div class="bullet">沿途观野生动物机动 1–2 h</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c">满电往返。<strong>返城后立刻补电</strong>，不要等次日。</div>
+        </div>
+        <div class="note danger"><strong>高反提示：</strong>有人头痛、呕吐、胸闷、呼吸困难、意识异常时不要继续上高海拔，立刻下撤并就医，可改为格尔木市区休整或察尔汗补拍。</div>
+      </div>
+    </details>
+
+    <!-- D6 -->
+    <details class="day" id="day-6">
+      <summary>
+        <div class="d-num">6</div>
+        <div class="d-title">
+          <h3>格尔木 → 西台 / 水上雅丹（远观）→ 大柴旦</h3>
+          <div class="d-sub">住大柴旦 · 缓冲日</div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">格尔木 → 西台吉乃尔湖 / 水上雅丹（远观或短停）→ U 型公路安全路段 → 大柴旦。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">西台吉乃尔湖 30–45 min</div>
+            <div class="bullet">水上雅丹：进景区 2.5–3.5 h / 远观 30 min</div>
+            <div class="bullet">U 型公路：仅在合法停车点 15 min</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c">格尔木满电出发。<strong>大柴旦到达后必须先确认充电可用</strong>，再决定 D7 是否走黑独山。</div>
+        </div>
+        <div class="note warn"><strong>取舍：</strong>风沙大或电量紧张 → 取消水上雅丹，回大柴旦休整。</div>
+      </div>
+    </details>
+
+    <!-- D7 -->
+    <details class="day" id="day-7" data-risk="high">
+      <summary>
+        <div class="d-num">7</div>
+        <div class="d-title">
+          <h3>大柴旦 → 黑独山 → 冷湖 → 敦煌</h3>
+          <div class="d-sub">住敦煌 · <span style="color:var(--rust)">全程风险最高日</span></div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">大柴旦 → 黑独山 → 冷湖镇（中途补能 + 午餐）→ 胭脂山 / 冷湖石油小镇可选 → 敦煌。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">黑独山 1.5–2 h</div>
+            <div class="bullet">冷湖补能 + 午餐 1.5–2 h</div>
+            <div class="bullet">冷湖石油小镇 45–60 min</div>
+            <div class="bullet">胭脂山 30–45 min</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c"><strong>大柴旦必须 ≥ 90% 出发</strong>。冷湖迎天下蔚来超充是关键中转，敦煌太阳温泉酒店特斯拉超充兜底。</div>
+        </div>
+        <div class="note danger"><strong>硬规则：</strong>冷湖超充不可用 → 立即取消黑独山，改走大柴旦 → 德令哈 → 张掖回环。<br>不要在低电量穿越低覆盖路段。</div>
+      </div>
+    </details>
+
+    <!-- D8 -->
+    <details class="day" id="day-8">
+      <summary>
+        <div class="d-num">8</div>
+        <div class="d-title">
+          <h3>莫高窟 → 鸣沙山月牙泉 → 沙洲夜市</h3>
+          <div class="d-sub">住敦煌 · 休整与文化日</div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">上午莫高窟（按预约时段）→ 16:30 后进鸣沙山月牙泉 → 沙洲夜市。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">莫高窟 3–4 h</div>
+            <div class="bullet">鸣沙山月牙泉 3–4 h</div>
+            <div class="bullet">夜市 ≈ 1 h</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c">敦煌超充补满，D9 早上满电出发河西走廊。</div>
+        </div>
+        <div class="note"><strong>预约：</strong>莫高窟旺季 16:10 停止检票，实名分时预约，常规参观单日限额 6000 张，提前在"莫高窟参观预约网"订票。</div>
+      </div>
+    </details>
+
+    <!-- D9 -->
+    <details class="day" id="day-9">
+      <summary>
+        <div class="d-num">9</div>
+        <div class="d-title">
+          <h3>敦煌 → 嘉峪关 → 张掖七彩丹霞</h3>
+          <div class="d-sub">住张掖 · 河西走廊长驾驶日</div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">敦煌 → 阳关（可选）→ 瓜州大地之子 → 嘉峪关关城 → 张掖七彩丹霞日落。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">阳关 1–1.5 h（可选）</div>
+            <div class="bullet">大地之子 30–45 min</div>
+            <div class="bullet">嘉峪关关城 2 h</div>
+            <div class="bullet">七彩丹霞 2–3 h</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c">敦煌满电出发，嘉峪关或酒泉午间补电（嘉峪关国际大酒店蔚来超充），张掖当晚补满。</div>
+        </div>
+        <div class="note warn">D7 累 → D9 改住嘉峪关，D10 再赴张掖回西宁。</div>
+      </div>
+    </details>
+
+    <!-- D10 -->
+    <details class="day" id="day-10">
+      <summary>
+        <div class="d-num">10</div>
+        <div class="d-title">
+          <h3>张掖 → 祁连草原 → 门源方向 → 西宁</h3>
+          <div class="d-sub">住西宁 · 还车日</div>
+        </div>
+        <svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+      </summary>
+      <div class="day-body">
+        <div class="row"><div class="row-h">路线</div>
+          <div class="row-c">张掖 → 祁连大草原 → 岗什卡雪峰 / 门源方向 → 西宁。</div>
+        </div>
+        <div class="row"><div class="row-h">景点时长</div>
+          <div class="row-c">
+            <div class="bullet">祁连草原 30–60 min</div>
+            <div class="bullet">岗什卡雪峰 远观 30 min</div>
+            <div class="bullet">门源 5 月非花期，短停即可</div>
+          </div>
+        </div>
+        <div class="row"><div class="row-h">补能</div>
+          <div class="row-c">张掖满电出发，西宁还车前补电。</div>
+        </div>
+        <div class="note">7–8 月才是门源油菜花核心花期，5 月不要为油菜花绕大路。</div>
+      </div>
+    </details>
+
+  </div>
+</section>
+
+<!-- CHARGING DASHBOARD -->
+<section id="charge">
+  <div class="wrap">
+    <div class="kicker">充电与高德实时复核</div>
+    <h2>纯电补能策略仪表盘</h2>
+    <p class="section-lead">高德地图新能源导航接入特来电、星星充电、快电、联行、蚂蚁等运营商，覆盖率超 96%。<strong>本路书不伪造任何静态坐标</strong>——充电站入口、状态、空闲桩和价格随时变化，<span class="mono">高德实时复核</span>。</p>
+
+    <div class="kpi-row" style="margin-top:18px">
+      <div class="kpi"><div class="v">148.3 Wh/km</div><div class="l">冬季基线能耗</div></div>
+      <div class="kpi"><div class="v">×0.7</div><div class="l">表显续航折算</div></div>
+      <div class="kpi"><div class="v">≥ 90%</div><div class="l">D7 出发 SOC 红线</div></div>
+    </div>
+
+    <h3 style="margin-top:22px;font-size:15px">每日补能风险</h3>
+    <div class="card" style="margin-top:8px;padding:14px 16px">
+      <div class="risk-row"><span class="dot ok"></span><div style="flex:1"><strong>D1–D2</strong> 西宁 / 茶卡 / 德令哈 <span class="muted small">· 城市覆盖好</span></div><div class="risk-label">低</div></div>
+      <div class="risk-row"><span class="dot mid"></span><div style="flex:1"><strong>D3 / D6</strong> 大柴旦 <span class="muted small">· 依赖第三方快充</span></div><div class="risk-label">中</div></div>
+      <div class="risk-row"><span class="dot ok"></span><div style="flex:1"><strong>D4–D5</strong> 格尔木 <span class="muted small">· 蔚来超充重镇</span></div><div class="risk-label">低</div></div>
+      <div class="risk-row"><span class="dot high"></span><div style="flex:1"><strong>D7</strong> 大柴旦 → 冷湖 → 敦煌 <span class="muted small">· 单点依赖</span></div><div class="risk-label">高</div></div>
+      <div class="risk-row"><span class="dot ok"></span><div style="flex:1"><strong>D8–D10</strong> 河西走廊 / 祁连 <span class="muted small">· 城市密集</span></div><div class="risk-label">低</div></div>
+    </div>
+
+    <h3 style="margin-top:22px;font-size:15px">已能官方确认 / 官方地图查到的站点</h3>
+    <div class="dash-grid">
+      <div class="station">
+        <h4><span class="dot ok"></span>德令哈 · 金世界大酒店特斯拉超充</h4>
+        <div class="meta">青海省德令哈市格尔木西路 18 号 · 4 桩 · 最高 119 kW · 向非 Tesla 开放</div>
+        <div class="info">D2 晚必充，<strong>建议 90% 以上</strong>。出发前用 Tesla / 高德 App 复核排队和功率。</div>
+      </div>
+      <div class="station">
+        <h4><span class="dot ok"></span>敦煌 · 太阳温泉酒店特斯拉超充</h4>
+        <div class="meta">甘肃酒泉迎宾大道中段 1 号 · 4 桩 · 最高 119 kW · 向非 Tesla 开放</div>
+        <div class="info">D7 到达必充，D9 出发前补满。</div>
+      </div>
+      <div class="station">
+        <h4><span class="dot ok"></span>德令哈 · 蓝天白云 / 海西饭店蔚来超充</h4>
+        <div class="meta">柴达木东路 16 号 / 西路 2 号</div>
+        <div class="info">特斯拉排队或故障时备用，蔚来 App + 高德双查。</div>
+      </div>
+      <div class="station">
+        <h4><span class="dot ok"></span>格尔木 · 昆海酒店 / 希尔顿逸林蔚来</h4>
+        <div class="meta">格尔木中浩希尔顿逸林 / 昆海酒店</div>
+        <div class="info">D4 / D5 晚重点补能点。</div>
+      </div>
+      <div class="station">
+        <h4><span class="dot high"></span>冷湖 · 迎天下蔚来超充</h4>
+        <div class="meta">青海海西州茫崖市冷湖镇市场街延伸段</div>
+        <div class="info"><strong>D7 关键中转</strong>。出发前一天必须高德 + 蔚来 App 复核可用性。不可用 → 取消黑独山。</div>
+      </div>
+      <div class="station">
+        <h4><span class="dot ok"></span>嘉峪关 · 国际大酒店蔚来超充</h4>
+        <div class="meta">和城东路 10 号</div>
+        <div class="info">D9 午间或下午补电备用。</div>
+      </div>
+      <div class="station">
+        <h4><span class="dot ok"></span>西宁 · 红星美凯龙蔚来超充</h4>
+        <div class="meta">城西区五四西路与文汇路交汇处 · 另有多个蔚来换电站</div>
+        <div class="info">出发前与返程后补能点。</div>
+      </div>
+      <div class="station">
+        <h4><span class="dot mid"></span>大柴旦 · 第三方公共快充</h4>
+        <div class="meta">未查到蔚来官方站</div>
+        <div class="info"><strong>需高德实时复核</strong>：关键词「大柴旦 充电站 / 翡翠湖 充电桩 / 特来电 / 星星充电」。到镇先充再吃饭。</div>
+      </div>
+    </div>
+
+    <h3 style="margin-top:24px;font-size:15px">每日高德搜索关键词</h3>
+    <div class="table-wrap">
+      <table class="tbl" aria-label="每日高德搜索关键词">
+        <thead><tr><th>天数</th><th>建议高德搜索词</th><th>必须确认</th></tr></thead>
+        <tbody>
+          <tr><td class="num">D1</td><td>"西宁 特斯拉 超充"<br>"红星美凯龙 蔚来超充"<br>"茶卡镇 充电站"</td><td>出发满电；茶卡镇当晚是否能充</td></tr>
+          <tr><td class="num">D2</td><td>"德令哈 金世界 特斯拉"<br>"蓝天白云 蔚来超充"</td><td>入口、排队、功率</td></tr>
+          <tr><td class="num">D3</td><td>"大柴旦 充电站"<br>"大柴旦 翡翠湖 充电桩"<br>"大柴旦 特来电 / 星星"</td><td>是否真可用，是否快充</td></tr>
+          <tr><td class="num">D4–D5</td><td>"格尔木 希尔顿逸林 蔚来"<br>"格尔木 昆海酒店 蔚来"<br>"格尔木 国家电网"</td><td>可可西里前后能否补到 90%+</td></tr>
+          <tr><td class="num">D6</td><td>"大柴旦 充电站"<br>"冷湖迎天下 蔚来超充"</td><td>冷湖站是否开放（决定 D7 能否走）</td></tr>
+          <tr><td class="num">D7</td><td>"冷湖迎天下 蔚来超充"<br>"敦煌 太阳温泉 特斯拉"</td><td>冷湖可用性 + 敦煌排队</td></tr>
+          <tr><td class="num">D9</td><td>"嘉峪关国际大酒店 蔚来"<br>"张掖 充电站"<br>"张掖 丽景广场 蔚来"</td><td>河西走廊午间补能</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <figure class="figure" style="margin-top:18px">
+      <img src="./assets/dashboard.jpg" alt="Model 3 仪表 Trip A：8131 km / 1206 kWh / 148.3 Wh/km" loading="lazy" />
+      <figcaption>Trip A 实测：8,131 km · 1,206 kWh · 148.3 Wh/km（来源：小红书冬季 Model 3 17 天攻略）。规划时按表显续航 70%–75% 折算。</figcaption>
+    </figure>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-h"><h3>Model 3 补能六条铁律</h3><span class="tag tag-teal">规则</span></div>
+      <div class="row-c">
+        <div class="bullet">城市节点（茶卡 / 德令哈 / 格尔木 / 敦煌）抵达 SOC ≥ 20%。</div>
+        <div class="bullet">大柴旦 / 冷湖 / 黑独山路段抵达 SOC ≥ 30%。</div>
+        <div class="bullet">D7 出发 ≥ 90%；不到则<strong>取消黑独山</strong>。</div>
+        <div class="bullet">每晚先充电再吃饭，避免次日清晨发现桩坏 / 排队 / 油车占位。</div>
+        <div class="bullet">出发前登录并绑好：Tesla、高德、e 充电、特来电、星星、蔚来加电。</div>
+        <div class="bullet">满载 4 人 + 海拔 + 逆风 + 低温 → 实际能耗 > 148.3 Wh/km，按表显 ×0.7 规划。</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WEATHER -->
+<section id="weather">
+  <div class="wrap">
+    <div class="kicker">天气附录</div>
+    <h2>5 月 4–5 日抓取的页面可见信息</h2>
+    <p class="section-lead">中国天气网部分页面只显示约 7 天预报，且不少城市页未完整标注 5 月 7–17 日逐日日期。本附录保留"页面当前可见信息"，<strong>出发前 48 小时仍须用中国天气、高德天气和景区实况二次复核</strong>。</p>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-h"><h3>策略</h3><span class="tag tag-gold">出发日</span></div>
+      <div class="row-c">
+        茶卡盐湖不只押一个时间点：<strong>D1 傍晚 + D2 上午</strong>双窗口；大柴旦翡翠湖<strong>D3 下午 + D4 上午</strong>双窗口；敦煌段天气更友好但高温、强晒、补水压力更大。建议主方案为<strong>5 月 8 日出发</strong>。
+      </div>
+    </div>
+
+    <h3 style="margin-top:18px;font-size:15px">逐城页面可见信息</h3>
+
+    <details class="day" style="margin-top:8px">
+      <summary><div class="d-num" style="background:var(--sky);font-size:13px;font-family:'Noto Sans SC'">西</div><div class="d-title"><h3>西宁</h3><div class="d-sub">阴 · 18°C / 4°C 区间</div></div><svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="day-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>序号</th><th>日期</th><th>天气</th><th>温度</th><th>风力</th></tr></thead><tbody>
+        <tr><td>1</td><td>5 月 4 日</td><td>晴</td><td class="num">当前 4°C</td><td>&lt;3 级</td></tr>
+        <tr><td>2</td><td>页面第 2 天</td><td>阴</td><td class="num">21° / 6°</td><td>&lt;3 级</td></tr>
+        <tr><td>3</td><td>页面第 3 天</td><td>小雨转阴</td><td class="num">14° / 4°</td><td>&lt;3 级</td></tr>
+        <tr><td>4</td><td>页面第 4 天</td><td>阴</td><td class="num">15° / 4°</td><td>3–4 转 &lt;3</td></tr>
+        <tr><td>5</td><td>页面第 5 天</td><td>阴</td><td class="num">18° / 5°</td><td>&lt;3 级</td></tr>
+        <tr><td>6</td><td>页面第 6 天</td><td>阴转多云</td><td class="num">19° / 3°</td><td>&lt;3 级</td></tr>
+        <tr><td>7</td><td>页面第 7 天</td><td>多云转晴</td><td class="num">18° / 4°</td><td>&lt;3 级</td></tr>
+      </tbody></table></div></div>
+    </details>
+
+    <details class="day" style="margin-top:8px">
+      <summary><div class="d-num" style="background:var(--sky);font-size:13px;font-family:'Noto Sans SC'">茶</div><div class="d-title"><h3>茶卡盐湖</h3><div class="d-sub">阴 / 小雨多变 · 风力略大</div></div><svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="day-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>序号</th><th>日期</th><th>天气</th><th>温度</th><th>风力</th></tr></thead><tbody>
+        <tr><td>1</td><td>4 日（今天）</td><td>阴</td><td class="num">最低 2°C</td><td>&lt;3 级</td></tr>
+        <tr><td>2</td><td>页面第 2 天</td><td>阴转小雨</td><td class="num">20° / 3°</td><td>&lt;3 级</td></tr>
+        <tr><td>3</td><td>页面第 3 天</td><td>小雨</td><td class="num">13° / 2°</td><td>页面未明示</td></tr>
+        <tr><td>4</td><td>页面第 4 天</td><td>阴转多云</td><td class="num">15° / 2°</td><td>3–4 级</td></tr>
+        <tr><td>5</td><td>页面第 5 天</td><td>多云</td><td class="num">15° / 0°</td><td>4–5 转 &lt;3</td></tr>
+        <tr><td>6</td><td>页面第 6 天</td><td>页面未完整显示</td><td>—</td><td>3–4 转 &lt;3</td></tr>
+      </tbody></table></div></div>
+    </details>
+
+    <details class="day" style="margin-top:8px">
+      <summary><div class="d-num" style="background:var(--sky);font-size:13px;font-family:'Noto Sans SC'">柴</div><div class="d-title"><h3>大柴旦</h3><div class="d-sub">多日阴 · 翡翠湖晴窗有限</div></div><svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="day-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>序号</th><th>日期</th><th>天气</th><th>温度</th><th>风力</th></tr></thead><tbody>
+        <tr><td>1</td><td>5 月 4 日</td><td>阴</td><td class="num">当前 ≈ 2°C</td><td>&lt;3 级</td></tr>
+        <tr><td>2</td><td>第 2 天</td><td>阴</td><td class="num">17° / 2°</td><td>&lt;3 级</td></tr>
+        <tr><td>3</td><td>第 3 天</td><td>小雨转阴</td><td class="num">13° / 0°</td><td>&lt;3 级</td></tr>
+        <tr><td>4</td><td>第 4 天</td><td>阴</td><td class="num">12° / 1°</td><td>&lt;3 级</td></tr>
+        <tr><td>5</td><td>第 5 天</td><td>阴</td><td class="num">13° / 0°</td><td>&lt;3 级</td></tr>
+        <tr><td>6</td><td>第 6 天</td><td>阴转多云</td><td class="num">15° / 0°</td><td>&lt;3 级</td></tr>
+        <tr><td>7</td><td>第 7 天</td><td>多云</td><td class="num">16° / 2°</td><td>&lt;3 级</td></tr>
+      </tbody></table></div></div>
+    </details>
+
+    <details class="day" style="margin-top:8px">
+      <summary><div class="d-num" style="background:var(--sky);font-size:13px;font-family:'Noto Sans SC'">格</div><div class="d-title"><h3>格尔木</h3><div class="d-sub">阴转多云 · 整体稳定</div></div><svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="day-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>序号</th><th>日期</th><th>天气</th><th>温度</th><th>风力</th></tr></thead><tbody>
+        <tr><td>1</td><td>5 月 4 日</td><td>阴</td><td class="num">当前 ≈ 7°C</td><td>3–4 级</td></tr>
+        <tr><td>2</td><td>第 2 天</td><td>阴</td><td class="num">19° / 7°</td><td>&lt;3 转 3–4</td></tr>
+        <tr><td>3</td><td>第 3 天</td><td>阴</td><td class="num">17° / 8°</td><td>&lt;3 级</td></tr>
+        <tr><td>4</td><td>第 4 天</td><td>阴</td><td class="num">16° / 5°</td><td>&lt;3 级</td></tr>
+        <tr><td>5</td><td>第 5 天</td><td>阴</td><td class="num">16° / 4°</td><td>&lt;3 级</td></tr>
+        <tr><td>6</td><td>第 6 天</td><td>多云</td><td class="num">18° / 4°</td><td>&lt;3 级</td></tr>
+        <tr><td>7</td><td>第 7 天</td><td>多云转晴</td><td class="num">19° / 6°</td><td>&lt;3 级</td></tr>
+      </tbody></table></div></div>
+    </details>
+
+    <details class="day" style="margin-top:8px">
+      <summary><div class="d-num" style="background:var(--rust);font-size:13px;font-family:'Noto Sans SC'">敦</div><div class="d-title"><h3>敦煌</h3><div class="d-sub">多云转晴 · 高温 / 强晒</div></div><svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="day-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>日期</th><th>天气</th><th>温度</th><th>风力</th></tr></thead><tbody>
+        <tr><td>5 月 4 日</td><td>多云</td><td class="num">当前 13°C</td><td>&lt;3 级</td></tr>
+        <tr><td>5 月 5 日</td><td>多云</td><td class="num">29° / 9°</td><td>&lt;3 级</td></tr>
+        <tr><td>5 月 6 日</td><td>晴</td><td class="num">26° / 8°</td><td>&lt;3 级</td></tr>
+        <tr><td>5 月 7 日</td><td>晴</td><td class="num">28° / 10°</td><td>&lt;3 级</td></tr>
+        <tr><td>5 月 8 日</td><td>多云</td><td class="num">28° / 10°</td><td>&lt;3 级</td></tr>
+        <tr><td>5 月 9 日</td><td>多云转晴</td><td class="num">29° / 11°</td><td>&lt;3 级</td></tr>
+        <tr><td>5 月 10 日</td><td>晴</td><td class="num">32° / 10°</td><td>&lt;3 级</td></tr>
+      </tbody></table></div></div>
+    </details>
+
+    <details class="day" style="margin-top:8px">
+      <summary><div class="d-num" style="background:var(--rust);font-size:13px;font-family:'Noto Sans SC'">嘉</div><div class="d-title"><h3>嘉峪关</h3><div class="d-sub">多云为主 · 偶有 5–6 级阵风</div></div><svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="day-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>序号</th><th>日期</th><th>天气</th><th>温度</th><th>风力</th></tr></thead><tbody>
+        <tr><td>1</td><td>5 月 4 日</td><td>晴</td><td class="num">最低 12°C</td><td>&lt;3 级</td></tr>
+        <tr><td>2</td><td>第 2 天</td><td>多云转阴</td><td class="num">24° / 10°</td><td>3–4 转 &lt;3</td></tr>
+        <tr><td>3</td><td>第 3 天</td><td>多云</td><td class="num">22° / 8°</td><td>&lt;3 级</td></tr>
+        <tr><td>4</td><td>第 4 天</td><td>多云转晴</td><td class="num">24° / 11°</td><td>&lt;3 级</td></tr>
+        <tr><td>5</td><td>第 5 天</td><td>多云</td><td class="num">24° / 10°</td><td>&lt;3 级</td></tr>
+        <tr><td>6</td><td>第 6 天</td><td>多云转晴</td><td class="num">26° / 13°</td><td>5–6 转 &lt;3</td></tr>
+        <tr><td>7</td><td>第 7 天</td><td>晴</td><td class="num">28° / 13°</td><td>3–4 转 &lt;3</td></tr>
+      </tbody></table></div></div>
+    </details>
+
+    <details class="day" style="margin-top:8px">
+      <summary><div class="d-num" style="background:var(--sky);font-size:13px;font-family:'Noto Sans SC'">门</div><div class="d-title"><h3>门源</h3><div class="d-sub">5 月非花期 · 早晚低温</div></div><svg class="d-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></summary>
+      <div class="day-body"><div class="table-wrap"><table class="tbl"><thead><tr><th>序号</th><th>天气</th><th>温度</th><th>风力</th></tr></thead><tbody>
+        <tr><td>1</td><td>晴</td><td class="num">-1°C</td><td>&lt;3 级</td></tr>
+        <tr><td>2</td><td>阴转小雨</td><td class="num">17° / 2°</td><td>&lt;3 级</td></tr>
+        <tr><td>3</td><td>小雨转阴</td><td class="num">9° / 0°</td><td>&lt;3 级</td></tr>
+        <tr><td>4</td><td>阴</td><td class="num">12° / 2°</td><td>&lt;3 级</td></tr>
+        <tr><td>5</td><td>阴</td><td class="num">13° / 2°</td><td>&lt;3 级</td></tr>
+        <tr><td>6</td><td>小雨转多云</td><td class="num">14° / 0°</td><td>&lt;3 级</td></tr>
+        <tr><td>7</td><td>晴</td><td class="num">13° / -1°</td><td>&lt;3 级</td></tr>
+      </tbody></table></div></div>
+    </details>
+
+    <div class="note warn" style="margin-top:14px"><strong>张掖 / 冷湖：</strong>抓取期内未稳定取得完整逐日表。D7 前重点复核冷湖与黑独山一带的<strong>风沙、降温、道路条件</strong>。</div>
+  </div>
+</section>
+
+<!-- PACKING -->
+<section id="packing">
+  <div class="wrap">
+    <div class="kicker">西宁补给</div>
+    <h2>采购清单</h2>
+    <p class="section-lead">出发前一天或 D1 上午在西宁完成<strong>一次性采购</strong>。优先海湖新区、万达、王府井大象城、红星美凯龙周边——停车、餐饮、商超、药店、充电点更集中。药品建议在西宁医保定点零售药店完成采购。</p>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-h"><h3>高原 · 健康</h3><span class="tag tag-rust">必备</span></div>
+      <ul class="check-list">
+        <li>氧气瓶 2–4 罐</li>
+        <li>葡萄糖、口服补液盐</li>
+        <li>布洛芬 / 对乙酰氨基酚、感冒药、肠胃药、晕车药</li>
+        <li>创可贴、体温计、口罩</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>防晒 · 防寒</h3><span class="tag tag-gold">日夜温差大</span></div>
+      <ul class="check-list">
+        <li>SPF50 防晒、润唇膏</li>
+        <li>墨镜、太阳帽、抓绒帽、手套</li>
+        <li>冲锋衣、薄羽绒或抓绒、保暖内衣</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>车用 · 应急</h3><span class="tag tag-warn">车上常备</span></div>
+      <ul class="check-list">
+        <li>玻璃水、胎压计、补胎工具、搭电宝、拖车绳</li>
+        <li>反光背心、手电、应急毯</li>
+        <li>防滑链：5 月通常不必带，临近预报有降雪可临时补</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>纯电补能</h3><span class="tag tag-teal">提前绑定</span></div>
+      <ul class="check-list">
+        <li>随车充、Type 2 转接（备用）</li>
+        <li>Tesla / 高德 / 蔚来加电 / e 充电 / 特来电 / 星星充电</li>
+        <li>离线地图、手机支架、充电线、移动电源</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>食物 · 水</h3><span class="tag tag-line">车上 2 天冗余</span></div>
+      <ul class="check-list">
+        <li>每人每天 ≥ 1.5–2 L 水</li>
+        <li>自热米饭、面包、牛肉干、坚果、士力架</li>
+        <li>红牛 / 电解质饮料</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>证件 · 现金</h3><span class="tag tag-line">基本盘</span></div>
+      <ul class="check-list">
+        <li>身份证、驾驶证、行驶证</li>
+        <li>保险单截图、租车合同截图</li>
+        <li>现金 300–500 元</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- 48H CHECKLIST -->
+<section id="checklist">
+  <div class="wrap">
+    <div class="kicker">出发前 48 小时</div>
+    <h2>最终复核清单</h2>
+    <p class="section-lead">逐项过完才算可以走。每项以"已动手核对"为准，不靠记忆。</p>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-h"><h3>天气</h3><span class="tag tag-teal">逐城</span></div>
+      <ul class="check-list">
+        <li>西宁、茶卡盐湖、大柴旦、格尔木、冷湖、敦煌、嘉峪关、张掖、门源 逐一复核</li>
+        <li>重点：晴雨、风力、沙尘、道路结冰、降雪</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>门票预约</h3><span class="tag tag-rust">手机里要有</span></div>
+      <ul class="check-list">
+        <li>莫高窟（"莫高窟参观预约网"）</li>
+        <li>茶卡盐湖、察尔汗盐湖、鸣沙山月牙泉 当日开放时间</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>充电</h3><span class="tag tag-warn">最关键</span></div>
+      <ul class="check-list">
+        <li>每晚住宿点附近 3 个充电站收藏到高德</li>
+        <li>逐站确认最近一次成功充电记录与空闲状态</li>
+        <li>D7 大柴旦 → 冷湖 → 敦煌 路段三次复核</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>住宿</h3><span class="tag tag-gold">保留可取消</span></div>
+      <ul class="check-list">
+        <li>带停车场、近充电站、可取消政策</li>
+        <li>大柴旦 / 冷湖 不订离充电点太远的酒店</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>车辆</h3><span class="tag tag-teal">取车日</span></div>
+      <ul class="check-list">
+        <li>胎压、玻璃水、刹车、轮胎</li>
+        <li>随车充、导航离线地图</li>
+        <li>保险救援电话存到通讯录</li>
+      </ul>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>体力</h3><span class="tag tag-rust">人比车更先垮</span></div>
+      <ul class="check-list">
+        <li>D7 / D9 是长驾驶日，前一晚不喝酒不熬夜</li>
+        <li>2 名司机每 2 小时换人或休息</li>
+        <li>白天连续驾驶 ≤ 4 h，夜间 ≤ 2 h</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- BACKUP -->
+<section id="backup">
+  <div class="wrap">
+    <div class="kicker">应急 · 备选</div>
+    <h2>触发条件 · 立即切换</h2>
+    <p class="section-lead">把"什么情况下放弃哪个点 / 改哪个路"先写好——临场不要靠讨论。</p>
+
+    <div class="card" style="margin-top:14px">
+      <div class="card-h"><h3>D7 冷湖超充不可用</h3><span class="tag tag-danger">最高优先</span></div>
+      <div class="row-c">取消黑独山。改走<strong>大柴旦 → 敦煌常规路线</strong>，或<strong>大柴旦 → 德令哈 → 张掖回环</strong>。<strong>不要在低电量穿越低覆盖路段</strong>。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>茶卡盐湖持续阴雨</h3><span class="tag tag-warn">天气类</span></div>
+      <div class="row-c">保留 D1 傍晚踩点 + D2 上午二刷即可，不为茶卡无限滞留。<strong>把晴天优先留给大柴旦翡翠湖和察尔汗盐湖</strong>。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>有人高反明显</h3><span class="tag tag-danger">健康类</span></div>
+      <div class="row-c">D5 取消可可西里往返，改为<strong>格尔木市区休整</strong>或低强度察尔汗补拍。头痛、呕吐、胸闷、呼吸困难、意识异常 → <strong>立即下撤就医，不要继续上高海拔</strong>。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>D7 后过度疲劳</h3><span class="tag tag-warn">体力类</span></div>
+      <div class="row-c">D9 改住嘉峪关，D10 再赴张掖回西宁。两位司机轮换不够时，宁可少一个景点。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>风沙 / 大风预警</h3><span class="tag tag-warn">环境类</span></div>
+      <div class="row-c">D6 取消水上雅丹深度游，改为远观或直接回大柴旦休整。U 型公路、网红公路<strong>不在道路中央停车拍照</strong>。</div>
+    </div>
+
+    <div class="card">
+      <div class="card-h"><h3>未开放无人区 · 硬规则</h3><span class="tag tag-danger">不可越线</span></div>
+      <div class="row-c">未开放区域多为手机信号盲区、人烟稀少、昼夜温差大。<strong>未经批准不得以探险、穿越、科考、攀登雪山等名义进入未开放和未开发区域</strong>。这一条没有商量。</div>
+    </div>
+  </div>
+</section>
+
+<!-- SOURCES -->
+<section id="sources">
+  <div class="wrap">
+    <div class="kicker">参考来源</div>
+    <h2>官方 / 天气 / 充电链接</h2>
+    <p class="section-lead">本路书不伪造静态坐标。以下为已核实的官方与公开渠道，<strong>充电站状态以高德新能源导航实时为准</strong>。</p>
+
+    <h3 style="margin-top:14px;font-size:14px">景区 · 票务</h3>
+    <ul class="sources">
+      <li>茶卡盐湖 2026 旺季营业信息：<a href="https://www.qhbtv.com.cn/new_index/folder9253/2026-05-01/3735894.html">青海广播电视台</a></li>
+      <li>莫高窟旺季时间与预约：<a href="https://www.dha.ac.cn/info/1020/7498.htm">敦煌研究院</a></li>
+      <li>察尔汗盐湖游览参考：<a href="https://hk.trip.com/travel-guide/attraction/golmud/chaerhan-salt-lake-82817/">Trip.com 察尔汗盐湖</a></li>
+      <li>鸣沙山月牙泉售票时间调整：<a href="https://gansu.gscn.com.cn/system/2025/03/06/013291523.shtml">中国甘肃网</a></li>
+      <li>索南达杰保护站及可可西里：<a href="https://www.forestry.gov.cn/c/www/lcdt/515469.jhtml">国家林草局</a></li>
+    </ul>
+
+    <h3 style="margin-top:14px;font-size:14px">充电 · 官方地图</h3>
+    <ul class="sources">
+      <li>Tesla 德令哈金世界大酒店超充：<a href="https://www.tesla.com/zh_CN/findus/location/supercharger/cnsc9540">tesla.com</a></li>
+      <li>Tesla 敦煌太阳温泉酒店超充：<a href="https://www.tesla.com/zh_CN/findus/location/supercharger/cnsc9544">tesla.com</a></li>
+      <li>蔚来官方充电地图：<a href="https://www.nio.cn/official-map">nio.cn</a></li>
+      <li>高德新能源运营商接入与覆盖：<a href="http://auto.china.com.cn/news/20200401/704120.shtml">中国网汽车</a></li>
+    </ul>
+
+    <h3 style="margin-top:14px;font-size:14px">天气</h3>
+    <ul class="sources">
+      <li>中国天气网：
+        <a href="https://www.weather.com.cn/weather/101150101.shtml">西宁</a> ·
+        <a href="https://www.weather.com.cn/weather/10115070901A.shtml">茶卡盐湖</a> ·
+        <a href="https://www.weather.com.cn/weather/101150713.shtml">大柴旦</a> ·
+        <a href="https://www.weather.com.cn/weather/101150714.shtml">格尔木</a> ·
+        <a href="https://www.weather.com.cn/weather/101160808.shtml">敦煌</a> ·
+        <a href="https://www.weather.com.cn/weather/101160701.shtml">张掖</a> ·
+        <a href="https://www.weather.com.cn/weather/101150716.shtml">冷湖</a>
+      </li>
+    </ul>
+
+    <h3 style="margin-top:14px;font-size:14px">安全 · 政策</h3>
+    <ul class="sources">
+      <li>高原疲劳驾驶提醒：<a href="https://news.cctv.com/2024/08/11/ARTILItWp4thXFHQkXjETGvR240811.shtml">央视新闻</a></li>
+      <li>未开放区域禁止穿越：<a href="https://www.tkww.hk/a/202504/17/AP6800c6e3e4b0fbda9a1e9301.html">大公文汇</a></li>
+      <li>西宁市医保定点零售药店名册：<a href="http://www.qh.xinhuanet.com/qhstatics/2020/0604/015.pdf">新华网青海频道</a></li>
+      <li>西宁王府井大象城商圈：<a href="https://www.sohu.com/a/351242854_99966734">搜狐城市报道</a></li>
+    </ul>
+  </div>
+</section>
+
+<!-- BOTTOM CTA -->
+<div class="bottom-cta" role="region" aria-label="底部导航">
+  <button class="ghost" id="btnTop">返回顶部</button>
+  <button id="btnDays" onclick="document.getElementById('days').scrollIntoView({behavior:'smooth'})">每日卡片</button>
+</div>
+
+<footer>
+  <svg class="mark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <path d="M3 17 L9 11 L13 15 L21 7"/><circle cx="21" cy="7" r="1.6" fill="currentColor"/>
+  </svg>
+  青甘大环线 · Model 3 团队路书 · 仅供内部参考<br/>
+  数据基于公开来源与小红书攻略，出发前必须以官方与高德实时为准。
+</footer>
+
+<script>
+// Drawer toggle
+(function(){
+  var btn=document.getElementById('menuBtn');
+  var dr=document.getElementById('drawer');
+  function open(){dr.setAttribute('data-open','true')}
+  function close(){dr.removeAttribute('data-open')}
+  btn.addEventListener('click',open);
+  dr.addEventListener('click',function(e){
+    if(e.target.matches('[data-close]')||e.target.closest('[data-close]'))close();
+  });
+  document.addEventListener('keydown',function(e){if(e.key==='Escape')close()});
+})();
+
+// Quick nav active highlight on scroll
+(function(){
+  var sections=Array.from(document.querySelectorAll('section[id]'));
+  var chips=Array.from(document.querySelectorAll('#quicknav .chip'));
+  var map={};
+  chips.forEach(function(c){
+    var id=c.getAttribute('href').slice(1);
+    map[id]=c;
+  });
+  function setActive(id){
+    chips.forEach(function(c){c.removeAttribute('data-active')});
+    if(map[id])map[id].setAttribute('data-active','true');
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){
+      if(e.isIntersecting){setActive(e.target.id)}
+    });
+  },{rootMargin:'-45% 0px -50% 0px'});
+  sections.forEach(function(s){if(map[s.id])io.observe(s)});
+})();
+
+// Smooth scroll for chip links (also works in WeChat)
+document.querySelectorAll('a[href^="#"]').forEach(function(a){
+  a.addEventListener('click',function(e){
+    var id=this.getAttribute('href').slice(1);
+    var el=document.getElementById(id);
+    if(el){e.preventDefault();el.scrollIntoView({behavior:'smooth',block:'start'})}
+  });
+});
+
+// Back to top
+document.getElementById('btnTop').addEventListener('click',function(){
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+</script>
+<script data-pplx-inline-edit>
+(function () {
+  if (window === window.top) return;
+
+  const allowedParentOrigins = ["https://www.perplexity.ai","https://perplexity.ai","https://testing.perplexity.ai","https://staging.perplexity.ai","https://*.preview.i.perplexity.ai","http://localhost:3000","http://127.0.0.1:3000","http://localhost:5173","http://127.0.0.1:5173"];
+  const MAX_FONT_BYTES = 500 * 1024;
+  const MAX_TOTAL_FONT_BYTES = 2 * 1024 * 1024;
+  let scrollForwarding = false;
+  let scrollRaf = 0;
+  let trustedTopOrigin = null;
+
+  // Allow entries like "https://*.preview.i.perplexity.ai" — the wildcard
+  // matches a single DNS label (no dots), so "https://*.foo" cannot stretch
+  // across multiple labels.
+  function matchesAllowedOrigin(origin) {
+    if (!origin) return false;
+    for (const entry of allowedParentOrigins) {
+      if (!entry.includes("*")) {
+        if (entry === origin) return true;
+        continue;
+      }
+      const pattern = new RegExp(
+        "^" +
+          entry.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^.]+") +
+          "$",
+      );
+      if (pattern.test(origin)) return true;
+    }
+    return false;
+  }
+
+  // Trust decision: when the sender is same-origin-visible (event.origin is a
+  // real origin like https://www.perplexity.ai) we trust event.origin directly.
+  // When event.origin is "null" (opaque broker srcdoc), we fall back to the
+  // broker's stamped `parentOrigin` to identify the top window. The fallback
+  // is claim-only — we rely on the browser's native `targetOrigin` enforcement
+  // on the response path (see postToTrustedTop) to ensure replies can't be
+  // delivered to anyone but the actual top window of that claimed origin.
+  function getTrustedParentOrigin(event) {
+    const forwardedParentOrigin =
+      typeof event.data.parentOrigin === "string" ? event.data.parentOrigin : null;
+    const parentOrigin = event.origin === "null" ? forwardedParentOrigin : event.origin;
+    return matchesAllowedOrigin(parentOrigin) ? parentOrigin : null;
+  }
+
+  // All responses go to window.top with targetOrigin = the allowlisted origin.
+  // An attacker that iframes us inside their own null-origin broker can claim
+  // any parentOrigin they like, but the browser will drop the reply whenever
+  // the real top's origin doesn't match — so the screenshot never leaves.
+  function postToTrustedTop(message) {
+    if (!trustedTopOrigin) return;
+    try {
+      window.top.postMessage(message, trustedTopOrigin);
+    } catch (_error) {}
+  }
+
+  function inlineAll(original, clone) {
+    if (original.nodeType !== 1 || clone.nodeType !== 1) return;
+
+    try {
+      const computedStyle = getComputedStyle(original);
+      // cssText on a computed style is the serialized declaration in modern
+      // Chromium/Safari — a single read beats enumerating ~400 longhand
+      // properties. Firefox returns "" here, so we fall back on empty.
+      const serialized = computedStyle.cssText;
+      if (serialized) {
+        clone.style.cssText = serialized;
+      } else {
+        const parts = new Array(computedStyle.length);
+        for (let index = 0; index < computedStyle.length; index += 1) {
+          const property = computedStyle[index];
+          parts[index] = `${property}:${computedStyle.getPropertyValue(property)};`;
+        }
+        clone.style.cssText = parts.join("");
+      }
+    } catch (_error) {}
+
+    const originalChildren = original.children;
+    const clonedChildren = clone.children;
+    for (
+      let index = 0;
+      index < originalChildren.length && index < clonedChildren.length;
+      index += 1
+    ) {
+      inlineAll(originalChildren[index], clonedChildren[index]);
+    }
+  }
+
+  function extractFontUrl(srcValue) {
+    const matches = [
+      ...srcValue.matchAll(
+        /url\(["']?([^"')]+)["']?\)(?:\s*format\(["']?([^"')]+)["']?\))?/gi,
+      ),
+    ];
+    if (matches.length === 0) return null;
+    const woff2 = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff2"));
+    if (woff2) return woff2[1];
+    const woff = matches.find((m) => m[2] && m[2].toLowerCase().includes("woff"));
+    if (woff) return woff[1];
+    return matches[0][1];
+  }
+
+  // Cache resolved font URL -> data URI across captures. Fonts on a page
+  // essentially never change, and a batch run emits multiple captures back to
+  // back — without this we'd refetch + re-base64 every time.
+  const fontDataUriCache = new Map();
+  const SRC_DECLARATION_RE = /src\s*:\s*[^;}]+/i;
+
+  async function fetchAsDataUri(url) {
+    if (fontDataUriCache.has(url)) return fontDataUriCache.get(url);
+    let dataUri = null;
+    try {
+      const response = await fetch(url, { mode: "cors", credentials: "omit" });
+      if (response.ok) {
+        const blob = await response.blob();
+        if (blob.size <= MAX_FONT_BYTES) {
+          dataUri = await new Promise((resolve) => {
+            const reader = new FileReader();
+            reader.onloadend = () =>
+              resolve(typeof reader.result === "string" ? reader.result : null);
+            reader.onerror = () => resolve(null);
+            reader.readAsDataURL(blob);
+          });
+        }
+      }
+    } catch (_error) {
+      dataUri = null;
+    }
+    fontDataUriCache.set(url, dataUri);
+    return dataUri;
+  }
+
+  function collectFontFaceRuleTexts() {
+    const rules = [];
+    for (const sheet of document.styleSheets) {
+      let cssRules;
+      try {
+        cssRules = sheet.cssRules;
+      } catch (_error) {
+        continue;
+      }
+      if (!cssRules) continue;
+      for (const rule of cssRules) {
+        const cssText = rule.cssText || "";
+        if (cssText.startsWith("@font-face")) rules.push(cssText);
+      }
+    }
+    return rules;
+  }
+
+  async function buildInlinedFontCss() {
+    const ruleTexts = collectFontFaceRuleTexts();
+    if (ruleTexts.length === 0) return null;
+
+    const resolved = ruleTexts.map((cssText) => {
+      if (!SRC_DECLARATION_RE.test(cssText)) return null;
+      const srcMatch = cssText.match(/src\s*:\s*([^;}]+)[;}]/i);
+      if (!srcMatch) return null;
+      const url = extractFontUrl(srcMatch[1]);
+      if (!url) return null;
+      try {
+        return { cssText, url: new URL(url, document.baseURI).href };
+      } catch (_error) {
+        return null;
+      }
+    });
+
+    const dataUris = await Promise.all(
+      resolved.map((entry) => (entry ? fetchAsDataUri(entry.url) : Promise.resolve(null))),
+    );
+
+    const inlined = [];
+    let totalBytes = 0;
+    for (let index = 0; index < resolved.length; index += 1) {
+      const entry = resolved[index];
+      const dataUri = dataUris[index];
+      if (!entry || !dataUri) continue;
+      const approxBytes = dataUri.length * 0.75;
+      if (totalBytes + approxBytes > MAX_TOTAL_FONT_BYTES) break;
+      totalBytes += approxBytes;
+      inlined.push(entry.cssText.replace(SRC_DECLARATION_RE, `src: url("${dataUri}")`));
+    }
+    return inlined.length > 0 ? inlined.join("\n") : null;
+  }
+
+  function stripExternal(clone) {
+    const images = clone.querySelectorAll("img");
+    for (let index = 0; index < images.length; index += 1) {
+      const src = images[index].getAttribute("src");
+      if (src && !src.startsWith("data:")) images[index].removeAttribute("src");
+    }
+
+    const elements = clone.querySelectorAll("*");
+    for (let index = 0; index < elements.length; index += 1) {
+      const style = elements[index].style.cssText;
+      if (style && style.includes("url(")) {
+        elements[index].style.cssText = style.replace(
+          /url\(["']?(?!data:)[^)"']*["']?\)/gi,
+          "none",
+        );
+      }
+    }
+  }
+
+  function emitScroll() {
+    scrollRaf = 0;
+    if (!scrollForwarding) return;
+    postToTrustedTop({
+      type: "INLINE_EDIT_SCROLL",
+      scrollX: window.scrollX,
+      scrollY: window.scrollY,
+    });
+  }
+
+  window.addEventListener(
+    "scroll",
+    function () {
+      if (!scrollForwarding || scrollRaf) return;
+      scrollRaf = requestAnimationFrame(emitScroll);
+    },
+    { passive: true, capture: true },
+  );
+
+  async function handleCaptureRequest(event) {
+    const requestId = event.data.requestId;
+    const scrollX = window.scrollX;
+    const scrollY = window.scrollY;
+    const width = window.innerWidth;
+    const height = window.innerHeight;
+
+    function postResult(dataUrl) {
+      postToTrustedTop({
+        type: "INLINE_EDIT_SCREENSHOT_RESULT",
+        requestId,
+        dataUrl,
+        scrollX,
+        scrollY,
+      });
+    }
+
+    try {
+      // Wait for any pending web fonts to resolve so both inline metrics and
+      // the @font-face inlining below see the same loaded faces.
+      if (document.fonts && document.fonts.ready) {
+        try {
+          await document.fonts.ready;
+        } catch (_error) {}
+      }
+
+      const clone = document.documentElement.cloneNode(true);
+      inlineAll(document.documentElement, clone);
+
+      const removedNodes = clone.querySelectorAll("script,link[rel=\"stylesheet\"],style");
+      for (let index = 0; index < removedNodes.length; index += 1) {
+        removedNodes[index].remove();
+      }
+
+      stripExternal(clone);
+
+      // Re-embed web fonts as data-URI @font-face rules so the SVG rasterizer
+      // can resolve them — external font URLs aren't fetched during
+      // foreignObject rendering, which would otherwise force a fallback face
+      // and change text metrics.
+      const inlinedFontCss = await buildInlinedFontCss();
+      if (inlinedFontCss) {
+        const styleEl = document.createElement("style");
+        styleEl.textContent = inlinedFontCss;
+        const head = clone.querySelector("head");
+        if (head) head.appendChild(styleEl);
+        else clone.insertBefore(styleEl, clone.firstChild);
+      }
+
+      const html = new XMLSerializer().serializeToString(clone);
+      const svg =
+        `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}">` +
+        '<foreignObject width="100%" height="100%">' +
+        `<div xmlns="http://www.w3.org/1999/xhtml" style="width:${width}px;height:${height}px;overflow:hidden">` +
+        `<div style="transform:translate(-${scrollX}px,-${scrollY}px);transform-origin:top left">` +
+        html +
+        "</div></div></foreignObject></svg>";
+      const svgUrl = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+      const image = new Image();
+      image.onload = function () {
+        const canvas = document.createElement("canvas");
+        canvas.width = width;
+        canvas.height = height;
+        canvas.getContext("2d").drawImage(image, 0, 0);
+        postResult(canvas.toDataURL("image/png"));
+      };
+      image.onerror = function () {
+        postResult(null);
+      };
+      image.src = svgUrl;
+    } catch (_error) {
+      postResult(null);
+    }
+  }
+
+  window.addEventListener("message", function (event) {
+    if (!event.data) return;
+    // Only accept messages from the direct parent frame. Blocks sibling /
+    // unrelated-window postMessage senders that could otherwise reach us.
+    if (event.source !== window.parent) return;
+
+    const trustedParentOrigin = getTrustedParentOrigin(event);
+    if (!trustedParentOrigin) return;
+    trustedTopOrigin = trustedParentOrigin;
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_START") {
+      scrollForwarding = true;
+      emitScroll();
+      return;
+    }
+
+    if (event.data.type === "INLINE_EDIT_SCROLL_STOP") {
+      scrollForwarding = false;
+      if (scrollRaf) cancelAnimationFrame(scrollRaf);
+      scrollRaf = 0;
+      return;
+    }
+
+    if (event.data.type !== "INLINE_EDIT_CAPTURE_REQUEST") return;
+
+    handleCaptureRequest(event);
+  });
+})();
+
+
+</script></body>
+</html>
